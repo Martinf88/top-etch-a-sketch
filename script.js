@@ -1,5 +1,6 @@
 const sketchPad = document.querySelector("#sketch-pad");
 const pixelSizeBtn = document.querySelector(".pixel-size-btn");
+const resetBtn = document.querySelector(".reset-btn");
 
 const initPixels = 16;
 
@@ -37,4 +38,12 @@ pixelSizeBtn.addEventListener("click", () => {
   }
   sketchPad.innerHTML = "";
   generatePixels(newPixelSize);
+});
+
+//Add click event on reset-btn
+// set sketchPad.innerHTML to ''
+
+resetBtn.addEventListener("click", () => {
+  sketchPad.innerHTML = "";
+  generatePixels(initPixels);
 });

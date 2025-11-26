@@ -9,8 +9,12 @@ const generatePixels = (size) => {
     console.log(i);
 
     let pixel = document.createElement("div");
-    pixel.innerHTML = "!";
     pixel.className = "pixel";
+    pixel.style.flexBasis = `${100 / size}%`;
+
+    pixel.addEventListener("mouseover", () => {
+      pixel.style.backgroundColor = "black";
+    });
 
     sketchPad.appendChild(pixel);
   }

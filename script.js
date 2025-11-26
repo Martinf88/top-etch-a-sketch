@@ -1,4 +1,5 @@
 const sketchPad = document.querySelector("#sketch-pad");
+const pixelSizeBtn = document.querySelector(".pixel-size-btn");
 
 const initPixels = 16;
 
@@ -6,8 +7,6 @@ const generatePixels = (size) => {
   const pixelSize = size * size;
 
   for (let i = 0; i < pixelSize; i++) {
-    console.log(i);
-
     let pixel = document.createElement("div");
     pixel.className = "pixel";
     pixel.style.flexBasis = `${100 / size}%`;
@@ -22,4 +21,18 @@ const generatePixels = (size) => {
   return pixelSize;
 };
 
-console.log(generatePixels(initPixels));
+generatePixels(initPixels);
+
+pixelSizeBtn.addEventListener("click", () => {
+  let input = prompt("Enter a number between 1-100");
+  let newPixelSize = Math.floor(input);
+  if (isNaN(newPixelSize)) {
+    return alert("Invalid entry, try again!");
+  } else if (newPixelSize < 1) {
+    newPixelSize = 1;
+  } else if (newPixelSize > 100) {
+    newPixelSize = 100;
+  }
+  sketchPad.innerHTML = "";
+  generatePixels(newPixelSize);
+});

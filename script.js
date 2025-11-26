@@ -9,10 +9,12 @@ const generatePixels = (size) => {
   for (let i = 0; i < pixelSize; i++) {
     let pixel = document.createElement("div");
     pixel.className = "pixel";
+
+    /* Sets width of each pixel to width of container divided by desired number of pixels in a row */
     pixel.style.flexBasis = `${100 / size}%`;
 
     pixel.addEventListener("mouseover", () => {
-      pixel.style.backgroundColor = "black";
+      pixel.style.backgroundColor = "hsl(0, 0%, 20%)";
     });
 
     sketchPad.appendChild(pixel);

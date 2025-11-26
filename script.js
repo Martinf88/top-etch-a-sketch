@@ -1,6 +1,7 @@
 const sketchPad = document.querySelector("#sketch-pad");
 const pixelSizeBtn = document.querySelector(".pixel-size-btn");
 const resetBtn = document.querySelector(".reset-btn");
+const randomClrsBtn = document.querySelector(".random-colors-btn");
 
 const initPixels = 16;
 
@@ -40,10 +41,26 @@ pixelSizeBtn.addEventListener("click", () => {
   generatePixels(newPixelSize);
 });
 
-//Add click event on reset-btn
-// set sketchPad.innerHTML to ''
-
 resetBtn.addEventListener("click", () => {
   sketchPad.innerHTML = "";
   generatePixels(initPixels);
+});
+
+const randomRgb = () => {
+  let red = Math.floor(Math.random() * 256);
+  let green = Math.floor(Math.random() * 256);
+  let blue = Math.floor(Math.random() * 256);
+  let rgbColor = "";
+  rgbColor = "rgb(" + red + "," + green + "," + blue + ")";
+  return rgbColor;
+};
+
+randomClrsBtn.addEventListener("click", () => {
+  const pixels = document.querySelectorAll(".pixel");
+
+  pixels.forEach((pixel) => {
+    pixel.addEventListener("mouseover", () => {
+      pixel.style.backgroundColor = randomRgb();
+    });
+  });
 });

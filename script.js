@@ -2,8 +2,10 @@ const sketchPad = document.querySelector("#sketch-pad");
 const pixelSizeBtn = document.querySelector(".pixel-size-btn");
 const resetBtn = document.querySelector(".reset-btn");
 const randomClrsBtn = document.querySelector(".random-colors-btn");
+const defaultClrBtn = document.querySelector(".default-color-btn");
 
 const initPixels = 16;
+const defaultColor = "hsl(0, 0%, 20%)";
 
 const generatePixels = (size) => {
   const pixelSize = size * size;
@@ -16,7 +18,7 @@ const generatePixels = (size) => {
     pixel.style.flexBasis = `${100 / size}%`;
 
     pixel.addEventListener("mouseover", () => {
-      pixel.style.backgroundColor = "hsl(0, 0%, 20%)";
+      pixel.style.backgroundColor = defaultColor;
     });
 
     sketchPad.appendChild(pixel);
@@ -46,11 +48,12 @@ resetBtn.addEventListener("click", () => {
   generatePixels(initPixels);
 });
 
-const randomRgb = () => {
+const generatesRandomRgb = () => {
   let red = Math.floor(Math.random() * 256);
   let green = Math.floor(Math.random() * 256);
   let blue = Math.floor(Math.random() * 256);
   let rgbColor = "";
+
   rgbColor = "rgb(" + red + "," + green + "," + blue + ")";
   return rgbColor;
 };
@@ -60,7 +63,17 @@ randomClrsBtn.addEventListener("click", () => {
 
   pixels.forEach((pixel) => {
     pixel.addEventListener("mouseover", () => {
-      pixel.style.backgroundColor = randomRgb();
+      pixel.style.backgroundColor = generatesRandomRgb();
+    });
+  });
+});
+
+defaultClrBtn.addEventListener("click", () => {
+  const pixels = document.querySelectorAll(".pixel");
+
+  pixels.forEach((pixel) => {
+    pixel.addEventListener("mouseover", () => {
+      pixel.style.backgroundColor = defaultColor;
     });
   });
 });
